@@ -557,9 +557,9 @@ class RandomMixin(SourceMixinAbc):
 
         if self.random_type == 'uniform':
             random_type = 1
-        elif self.random_type == 'exponential':
-            random_type = 2
         elif self.random_type == 'gaussian':
+            random_type = 2
+        elif self.random_type == 'exponential':
             random_type = 3
         elif self.random_type == 'poisson':
             random_type = 4

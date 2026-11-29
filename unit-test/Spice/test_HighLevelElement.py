@@ -71,6 +71,21 @@ class TestHighLevelElement(unittest.TestCase):
             'Vpwl1 1 0 DC 50V PWL(0s 0V 10ms 0V 11ms 5V 20ms 5V r=12ms td=34ms)',
         )
 
+    ##############################################
+
+    def test_random_source_type_codes(self):
+
+        # ngspice TRRANDOM TYPE codes: 1 uniform, 2 gaussian, 3 exponential, 4 poisson
+        for random_type, code in (('uniform', 1), ('gaussian', 2),
+                                  ('exponential', 3), ('poisson', 4)):
+            self._test_spice_declaration(
+                RandomVoltageSource(
+                    Circuit(''), 'rand1', '1', '0',
+                    random_type=random_type, duration=1@u_ms,
+                ),
+                'Vrand1 1 0 TRRANDOM({} 1ms 0s 1 0)'.format(code),
+            )
+
 ####################################################################################################
 
 if __name__ == '__main__':
